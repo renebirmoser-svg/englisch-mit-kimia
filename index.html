@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Englisch Austausch – Hausaufgaben &amp; Termine</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --text:#1b2333; --muted:#6b7686;
+    --accent:#4f6df5; --accent-dark:#3a55d6; --green:#1f9d63; --red:#e0483e;
+    --border:#e3e8f2; --shadow:0 6px 24px rgba(27,35,51,.08); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:24px 16px 48px}
+  .wrap{max-width:960px;margin:0 auto}
+  header{text-align:center;margin-bottom:20px}
+  header h1{font-size:1.8rem;letter-spacing:-.02em}
+  header p{color:var(--muted);margin-top:4px}
+  .status{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:#e8edff;color:var(--accent-dark)}
+  .status.local{background:#fff3d6;color:#8a6d00}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  section h2{font-size:1.15rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  form{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  label{font-size:.82rem;font-weight:600;color:var(--muted)}
+  input,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;font-size:.95rem;background:#fbfcfe}
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  textarea{resize:vertical;min-height:64px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{cursor:pointer;border:none;border-radius:10px;font:inherit;font-weight:600}
+  .btn-add{background:var(--accent);color:#fff;padding:11px 16px;transition:background .15s}
+  .btn-add:hover{background:var(--accent-dark)}
+  ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  li{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#fbfcfe}
+  li.done{opacity:.65}
+  li.done .title{text-decoration:line-through}
+  .item-head{display:flex;align-items:flex-start;gap:10px}
+  .item-head input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none;cursor:pointer}
+  .item-body{flex:1;min-width:0}
+  .title{font-weight:600;word-wrap:break-word}
+  .desc{color:var(--muted);font-size:.9rem;margin-top:2px;white-space:pre-wrap;word-wrap:break-word}
+  .meta{font-size:.85rem;color:var(--muted);margin-top:2px}
+  .badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.72rem;font-weight:700;vertical-align:middle;margin-left:6px}
+  .badge.open{background:#e8edff;color:var(--accent-dark)}
+  .badge.done{background:#dcf5e8;color:var(--green)}
+  a.link{color:var(--accent);font-size:.88rem;word-break:break-all}
+  .btn-del{background:none;color:var(--red);font-size:1rem;padding:2px 6px;flex:none}
+  .empty{color:var(--muted);text-align:center;padding:18px 0;font-size:.92rem}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🇬🇧 Englisch Austausch</h1>
+    <p>Hausaufgaben und nächste Termine – gemeinsam für Rene und Kimia</p>
+    <span class="status" id="syncStatus">Verbinde …</span>
+  </header>
+
+  <div class="grid">
+    <!-- ============ HAUSAUFGABEN ============ -->
+    <section>
+      <h2>📚 Hausaufgaben</h2>
+      <form id="homeworkForm">
+        <div>
+          <label for="hwTitle">Titel</label>
+          <input id="hwTitle" type="text" placeholder="z. B. Vokabeln Lektion 5 lernen" required>
+        </div>
+        <div>
+          <label for="hwDesc">Beschreibung</label>
+          <textarea id="hwDesc" placeholder="Was genau ist zu tun?"></textarea>
+        </div>
+        <div>
+          <label for="hwLink">Link (optional)</label>
+          <input id="hwLink" type="url" placeholder="https://…">
+        </div>
+        <button class="btn-add" type="submit">+ Hausaufgabe hinzufügen</button>
+      </form>
+      <ul id="homeworkList"></ul>
+      <p class="empty" id="homeworkEmpty">Noch keine Hausaufgaben.</p>
+    </section>
+
+    <!-- ============ TERMINE ============ -->
+    <section>
+      <h2>🗓️ Nächste Termine</h2>
+      <form id="appointmentForm">
+        <div class="row">
+          <div>
+            <label for="apDate">Datum</label>
+            <input id="apDate" type="date" required>
+          </div>
+          <div>
+            <label for="apTime">Uhrzeit</label>
+            <input id="apTime" type="time" required>
+          </div>
+        </div>
+        <div>
+          <label for="apTopic">Thema der Stunde</label>
+          <input id="apTopic" type="text" placeholder="z. B. Past Tense üben" required>
+        </div>
+        <button class="btn-add" type="submit">+ Termin hinzufügen</button>
+      </form>
+      <ul id="appointmentList"></ul>
+      <p class="empty" id="appointmentEmpty">Noch keine Termine.</p>
+    </section>
+  </div>
+
+  <footer>Änderungen werden automatisch gespeichert und in Echtzeit synchronisiert.</footer>
+</div>
+
+<script type="module">
+/* ============================================================
+   FIREBASE-KONFIGURATION – HIER DEINE DATEN EINTRAGEN
+   ------------------------------------------------------------
+   1. Gehe auf https://console.firebase.google.com
+   2. Erstelle ein Projekt und eine Web-App (Symbol </>)
+   3. Aktiviere unter "Firestore Database" eine Datenbank
+   4. Kopiere die Werte aus dem firebaseConfig-Objekt hierher
+
+   Solange die Werte leer sind, speichert die App lokal
+   im Browser (localStorage) – dann sieht nur dieses Gerät
+   die Einträge. Mit ausgefüllter Config synchronisiert
+   alles in Echtzeit zwischen dir und deiner Lehrerin.
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+/* ============================================================ */
+
+const statusEl = document.getElementById("syncStatus");
+const useFirebase = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+/* ---------- Daten-Schicht: Firestore oder localStorage ---------- */
+let store;
+
+if (useFirebase) {
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+  const { getFirestore, collection, addDoc, deleteDoc, updateDoc, doc, onSnapshot, query, orderBy, serverTimestamp }
+    = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+
+  const db = getFirestore(initializeApp(firebaseConfig));
+
+  store = {
+    subscribe(name, callback) {
+      const q = query(collection(db, name), orderBy("createdAt", "asc"));
+      onSnapshot(q, snap => callback(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
+        err => { console.error(err); statusEl.textContent = "⚠️ Sync-Fehler – Firestore-Regeln prüfen"; statusEl.className = "status local"; });
+    },
+    add: (name, data) => addDoc(collection(db, name), { ...data, createdAt: serverTimestamp() }),
+    update: (name, id, data) => updateDoc(doc(db, name, id), data),
+    remove: (name, id) => deleteDoc(doc(db, name, id))
+  };
+  statusEl.textContent = "🟢 Echtzeit-Sync aktiv (Firebase)";
+} else {
+  const read = name => JSON.parse(localStorage.getItem("englisch-" + name) || "[]");
+  const write = (name, items) => localStorage.setItem("englisch-" + name, JSON.stringify(items));
+  const listeners = {};
+  const emit = name => (listeners[name] || []).forEach(cb => cb(read(name)));
+
+  store = {
+    subscribe(name, callback) { (listeners[name] ||= []).push(callback); callback(read(name)); },
+    add(name, data) { const items = read(name); items.push({ id: crypto.randomUUID(), ...data }); write(name, items); emit(name); },
+    update(name, id, data) { write(name, read(name).map(i => i.id === id ? { ...i, ...data } : i)); emit(name); },
+    remove(name, id) { write(name, read(name).filter(i => i.id !== id)); emit(name); }
+  };
+  statusEl.textContent = "🟡 Lokaler Modus – firebaseConfig noch leer";
+  statusEl.className = "status local";
+}
+
+/* ---------- Hilfsfunktionen ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- Hausaufgaben ---------- */
+const hwList = document.getElementById("homeworkList");
+const hwEmpty = document.getElementById("homeworkEmpty");
+
+store.subscribe("homework", items => {
+  const sorted = [...items].sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
+  hwEmpty.style.display = sorted.length ? "none" : "block";
+  hwList.innerHTML = sorted.map(item => `
+    <li class="${item.done ? "done" : ""}">
+      <div class="item-head">
+        <input type="checkbox" data-toggle="${item.id}" ${item.done ? "checked" : ""} title="Als erledigt markieren">
+        <div class="item-body">
+          <span class="title">${esc(item.title)}</span>
+          <span class="badge ${item.done ? "done" : "open"}">${item.done ? "Erledigt" : "Offen"}</span>
+          ${item.description ? `<div class="desc">${esc(item.description)}</div>` : ""}
+          ${item.link ? `<div><a class="link" href="${esc(item.link)}" target="_blank" rel="noopener">${esc(item.link)}</a></div>` : ""}
+        </div>
+        <button class="btn-del" data-delete-hw="${item.id}" title="Löschen">✕</button>
+      </div>
+    </li>`).join("");
+});
+
+document.getElementById("homeworkForm").addEventListener("submit", e => {
+  e.preventDefault();
+  store.add("homework", {
+    title: document.getElementById("hwTitle").value.trim(),
+    description: document.getElementById("hwDesc").value.trim(),
+    link: document.getElementById("hwLink").value.trim(),
+    done: false
+  });
+  e.target.reset();
+});
+
+hwList.addEventListener("click", e => {
+  const toggle = e.target.closest("[data-toggle]");
+  const del = e.target.closest("[data-delete-hw]");
+  if (toggle) store.update("homework", toggle.dataset.toggle, { done: toggle.checked });
+  if (del && confirm("Hausaufgabe wirklich löschen?")) store.remove("homework", del.dataset.deleteHw);
+});
+
+/* ---------- Termine ---------- */
+const apList = document.getElementById("appointmentList");
+const apEmpty = document.getElementById("appointmentEmpty");
+
+store.subscribe("appointments", items => {
+  const sorted = [...items].sort((a, b) => (`${a.date}T${a.time}`).localeCompare(`${b.date}T${b.time}`));
+  apEmpty.style.display = sorted.length ? "none" : "block";
+  apList.innerHTML = sorted.map(item => {
+    const when = new Date(`${item.date}T${item.time}`);
+    const dateStr = isNaN(when) ? item.date
+      : when.toLocaleDateString("de-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return `
+    <li>
+      <div class="item-head">
+        <div class="item-body">
+          <span class="title">${esc(item.topic)}</span>
+          <div class="meta">📅 ${esc(dateStr)} · 🕐 ${esc(item.time)} Uhr</div>
+        </div>
+        <button class="btn-del" data-delete-ap="${item.id}" title="Löschen">✕</button>
+      </div>
+    </li>`;
+  }).join("");
+});
+
+document.getElementById("appointmentForm").addEventListener("submit", e => {
+  e.preventDefault();
+  store.add("appointments", {
+    date: document.getElementById("apDate").value,
+    time: document.getElementById("apTime").value,
+    topic: document.getElementById("apTopic").value.trim()
+  });
+  e.target.reset();
+});
+
+apList.addEventListener("click", e => {
+  const del = e.target.closest("[data-delete-ap]");
+  if (del && confirm("Termin wirklich löschen?")) store.remove("appointments", del.dataset.deleteAp);
+});
+</script>
+</body>
+</html>
