@@ -70,91 +70,95 @@
   .btn-notify{background:var(--accent);color:#fff;padding:9px 14px}
   .btn-notify:disabled{background:#b9c4e8;cursor:default}
   .hint{color:var(--muted);font-size:.85rem;margin-top:6px}
+  .lang-switch{display:flex;gap:6px;justify-content:center;margin-top:12px}
+  .lang-switch button{background:#e8edff;color:var(--accent-dark);padding:6px 14px;border-radius:999px}
+  .lang-switch button.active{background:var(--accent);color:#fff}
 </style>
 </head>
 <body>
 <div id="installBar">
-  <span>📲 Diese Seite als App auf den Startbildschirm legen?</span>
-  <button id="installBtn">Installieren</button>
+  <span data-i18n="installText">📲 Diese Seite als App auf den Startbildschirm legen?</span>
+  <button id="installBtn" data-i18n="install">Installieren</button>
   <button class="btn-close" id="installClose" title="Schliessen">✕</button>
 </div>
 <div id="notifyBanner"></div>
 <div class="wrap">
   <header>
     <h1>🇬🇧 Englisch Austausch</h1>
-    <p>Hausaufgaben und nächste Termine – gemeinsam für Rene und Kimia</p>
+    <p data-i18n="subtitle">Hausaufgaben und nächste Termine – gemeinsam für Rene und Kimia</p>
     <span class="status" id="syncStatus">Verbinde …</span>
+    <div class="lang-switch"><button type="button" id="langDe">Deutsch</button><button type="button" id="langEn">English</button></div>
   </header>
 
   <div class="grid">
     <!-- ============ HAUSAUFGABEN ============ -->
     <section>
-      <h2>📚 Hausaufgaben</h2>
+      <h2 data-i18n="homework">📚 Hausaufgaben</h2>
       <form id="homeworkForm">
         <div>
-          <label for="hwTitle">Titel</label>
-          <input id="hwTitle" type="text" placeholder="z. B. Vokabeln Lektion 5 lernen" required>
+          <label for="hwTitle" data-i18n="title">Titel</label>
+          <input id="hwTitle" type="text" data-i18n-ph="hwTitlePh" placeholder="z. B. Vokabeln Lektion 5 lernen" required>
         </div>
         <div>
-          <label for="hwDesc">Beschreibung</label>
-          <textarea id="hwDesc" placeholder="Was genau ist zu tun?"></textarea>
+          <label for="hwDesc" data-i18n="description">Beschreibung</label>
+          <textarea id="hwDesc" data-i18n-ph="hwDescPh" placeholder="Was genau ist zu tun?"></textarea>
         </div>
         <div>
-          <label for="hwDue">Bis wann (optional)</label>
+          <label for="hwDue" data-i18n="due">Bis wann (optional)</label>
           <input id="hwDue" type="date">
         </div>
         <div>
-          <label for="hwLink">Link (optional)</label>
+          <label for="hwLink" data-i18n="link">Link (optional)</label>
           <input id="hwLink" type="url" placeholder="https://…">
         </div>
-        <button class="btn-add" type="submit">+ Hausaufgabe hinzufügen</button>
+        <button class="btn-add" type="submit" data-i18n="addHomework">+ Hausaufgabe hinzufügen</button>
       </form>
       <ul id="homeworkList"></ul>
-      <p class="empty" id="homeworkEmpty">Noch keine Hausaufgaben.</p>
+      <p class="empty" id="homeworkEmpty" data-i18n="noHomework">Noch keine Hausaufgaben.</p>
     </section>
 
     <!-- ============ TERMINE ============ -->
     <section>
-      <h2>🗓️ Nächste Termine</h2>
+      <h2 data-i18n="appointments">🗓️ Nächste Termine</h2>
       <form id="appointmentForm">
         <div class="row">
           <div>
-            <label for="apDate">Datum</label>
+            <label for="apDate" data-i18n="date">Datum</label>
             <input id="apDate" type="date" required>
           </div>
           <div>
-            <label for="apTime">Uhrzeit</label>
+            <label for="apTime" data-i18n="time">Uhrzeit</label>
             <input id="apTime" type="time" required>
           </div>
         </div>
         <div>
-          <label for="apTopic">Thema der Stunde</label>
-          <input id="apTopic" type="text" placeholder="z. B. Past Tense üben" required>
+          <label for="apTopic" data-i18n="topic">Thema der Stunde</label>
+          <input id="apTopic" type="text" data-i18n-ph="apTopicPh" placeholder="z. B. Past Tense üben" required>
         </div>
-        <button class="btn-add" type="submit">+ Termin hinzufügen</button>
+        <button class="btn-add" type="submit" data-i18n="addAppointment">+ Termin hinzufügen</button>
       </form>
       <ul id="appointmentList"></ul>
-      <p class="empty" id="appointmentEmpty">Noch keine Termine.</p>
+      <p class="empty" id="appointmentEmpty" data-i18n="noAppointments">Noch keine Termine.</p>
     </section>
   </div>
 
   <section class="settings">
-    <h2>🔔 Meldungen</h2>
+    <h2 data-i18n="notifications">🔔 Meldungen</h2>
     <div class="setting-row">
       <input type="checkbox" id="notifyToggle">
       <div class="grow">
-        <div class="title">Meldung bei erledigten Hausaufgaben</div>
-        <div class="desc">Zeigt eine Meldung, wenn eine Hausaufgabe als erledigt markiert wird. Kann jederzeit abgestellt werden.</div>
+        <div class="title" data-i18n="notifyTitle">Meldung bei erledigten Hausaufgaben</div>
+        <div class="desc" data-i18n="notifyDesc">Zeigt eine Meldung, wenn eine Hausaufgabe als erledigt markiert wird. Kann jederzeit abgestellt werden.</div>
       </div>
     </div>
     <div class="setting-row">
       <button class="btn-notify" id="pushBtn" type="button">Push-Nachrichten aktivieren</button>
       <div class="desc" id="pushStatus"></div>
     </div>
-    <p class="hint">Push-Nachrichten erscheinen auf diesem Gerät, wenn die App geöffnet ist oder im Hintergrund läuft. Mit dem Schalter oben lassen sich alle Meldungen abstellen.</p>
+    <p class="hint" data-i18n="pushHint">Push-Nachrichten erscheinen auf diesem Gerät, wenn die App geöffnet ist oder im Hintergrund läuft. Mit dem Schalter oben lassen sich alle Meldungen abstellen.</p>
   </section>
 
-  <footer>Änderungen werden automatisch gespeichert und in Echtzeit synchronisiert.</footer>
+  <footer data-i18n="footer">Änderungen werden automatisch gespeichert und in Echtzeit synchronisiert.</footer>
 </div>
 
 <script type="module">
@@ -181,7 +185,65 @@ const firebaseConfig = {
 };
 /* ============================================================ */
 
+
+/* ---------- Sprache Deutsch / English ---------- */
+const I18N = {
+  de: { installText:"📲 Diese Seite als App auf den Startbildschirm legen?", install:"Installieren",
+    subtitle:"Hausaufgaben und nächste Termine – gemeinsam für Rene und Kimia",
+    homework:"📚 Hausaufgaben", title:"Titel", hwTitlePh:"z. B. Vokabeln Lektion 5 lernen",
+    description:"Beschreibung", hwDescPh:"Was genau ist zu tun?", due:"Bis wann (optional)", link:"Link (optional)",
+    addHomework:"+ Hausaufgabe hinzufügen", noHomework:"Noch keine Hausaufgaben.",
+    appointments:"🗓️ Nächste Termine", date:"Datum", time:"Uhrzeit", topic:"Thema der Stunde",
+    apTopicPh:"z. B. Past Tense üben", addAppointment:"+ Termin hinzufügen", noAppointments:"Noch keine Termine.",
+    notifications:"🔔 Meldungen", notifyTitle:"Meldung bei erledigten Hausaufgaben",
+    notifyDesc:"Zeigt eine Meldung, wenn eine Hausaufgabe als erledigt markiert wird. Kann jederzeit abgestellt werden.",
+    pushHint:"Push-Nachrichten erscheinen auf diesem Gerät, wenn die App geöffnet ist oder im Hintergrund läuft. Mit dem Schalter oben lassen sich alle Meldungen abstellen.",
+    footer:"Änderungen werden automatisch gespeichert und in Echtzeit synchronisiert.",
+    connecting:"Verbinde …", syncActive:"🟢 Echtzeit-Sync aktiv (Firebase)", syncError:"⚠️ Sync-Fehler – Firestore-Regeln prüfen",
+    localMode:"🟡 Lokaler Modus – firebaseConfig noch leer", done:"Erledigt", open:"Offen",
+    markDone:"Als erledigt markieren", del:"Löschen", close:"Schliessen",
+    confirmDeleteHw:"Hausaufgabe wirklich löschen?", confirmDeleteAp:"Termin wirklich löschen?",
+    overdueSince:"⚠️ Überfällig seit ", dueBy:"📅 Bis ", oclock:" Uhr",
+    pushUnsupported:"Push wird von diesem Browser nicht unterstützt.", pushActive:"Push-Nachrichten aktiv ✓",
+    notifyOff:"Meldungen sind oben abgestellt.", pushBlocked:"Push ist im Browser blockiert. In den Browser-Einstellungen für diese Seite erlauben.",
+    pushEnable:"Push-Nachrichten aktivieren", completedMsg:"Rene hat die Hausaufgabe erledigt: " },
+  en: { installText:"📲 Add this page as an app to your home screen?", install:"Install",
+    subtitle:"Homework and upcoming lessons – shared by Rene and Kimia",
+    homework:"📚 Homework", title:"Title", hwTitlePh:"e.g. Learn vocabulary lesson 5",
+    description:"Description", hwDescPh:"What exactly needs to be done?", due:"Due by (optional)", link:"Link (optional)",
+    addHomework:"+ Add homework", noHomework:"No homework yet.",
+    appointments:"🗓️ Upcoming lessons", date:"Date", time:"Time", topic:"Lesson topic",
+    apTopicPh:"e.g. Practise past tense", addAppointment:"+ Add lesson", noAppointments:"No lessons yet.",
+    notifications:"🔔 Notifications", notifyTitle:"Notification for completed homework",
+    notifyDesc:"Shows a notification when homework is marked as done. Can be turned off at any time.",
+    pushHint:"Push notifications appear on this device when the app is open or running in the background. Use the switch above to turn all notifications off.",
+    footer:"Changes are saved automatically and synchronised in real time.",
+    connecting:"Connecting …", syncActive:"🟢 Real-time sync active (Firebase)", syncError:"⚠️ Sync error – check Firestore rules",
+    localMode:"🟡 Local mode – firebaseConfig still empty", done:"Done", open:"Open",
+    markDone:"Mark as done", del:"Delete", close:"Close",
+    confirmDeleteHw:"Really delete this homework?", confirmDeleteAp:"Really delete this lesson?",
+    overdueSince:"⚠️ Overdue since ", dueBy:"📅 Due by ", oclock:"",
+    pushUnsupported:"Push is not supported by this browser.", pushActive:"Push notifications active ✓",
+    notifyOff:"Notifications are turned off above.", pushBlocked:"Push is blocked in the browser. Allow it in the browser settings for this site.",
+    pushEnable:"Turn on push notifications", completedMsg:"Rene has completed the homework: " }
+};
+let lang = localStorage.getItem("englisch-lang") || "de";
+const t = key => (I18N[lang] && I18N[lang][key]) || I18N.de[key] || key;
+const locale = () => lang === "en" ? "en-GB" : "de-CH";
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById("langDe").classList.toggle("active", lang === "de");
+  document.getElementById("langEn").classList.toggle("active", lang === "en");
+  if (window.__rerender) window.__rerender();
+  if (window.__updateNotifyUI) window.__updateNotifyUI();
+}
+document.getElementById("langDe").addEventListener("click", () => { lang = "de"; localStorage.setItem("englisch-lang", lang); applyLang(); });
+document.getElementById("langEn").addEventListener("click", () => { lang = "en"; localStorage.setItem("englisch-lang", lang); applyLang(); });
+
 const statusEl = document.getElementById("syncStatus");
+statusEl.textContent = t("connecting");
 const useFirebase = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 
 /* ---------- Daten-Schicht: Firestore oder localStorage ---------- */
@@ -198,13 +260,13 @@ if (useFirebase) {
     subscribe(name, callback) {
       const q = query(collection(db, name), orderBy("createdAt", "asc"));
       onSnapshot(q, snap => callback(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
-        err => { console.error(err); statusEl.textContent = "⚠️ Sync-Fehler – Firestore-Regeln prüfen"; statusEl.className = "status local"; });
+        err => { console.error(err); statusEl.textContent = t("syncError"); statusEl.className = "status local"; });
     },
     add: (name, data) => addDoc(collection(db, name), { ...data, createdAt: serverTimestamp() }),
     update: (name, id, data) => updateDoc(doc(db, name, id), data),
     remove: (name, id) => deleteDoc(doc(db, name, id))
   };
-  statusEl.textContent = "🟢 Echtzeit-Sync aktiv (Firebase)";
+  statusEl.textContent = t("syncActive");
 } else {
   const read = name => JSON.parse(localStorage.getItem("englisch-" + name) || "[]");
   const write = (name, items) => localStorage.setItem("englisch-" + name, JSON.stringify(items));
@@ -217,7 +279,7 @@ if (useFirebase) {
     update(name, id, data) { write(name, read(name).map(i => i.id === id ? { ...i, ...data } : i)); emit(name); },
     remove(name, id) { write(name, read(name).filter(i => i.id !== id)); emit(name); }
   };
-  statusEl.textContent = "🟡 Lokaler Modus – firebaseConfig noch leer";
+  statusEl.textContent = t("localMode");
   statusEl.className = "status local";
 }
 
@@ -252,17 +314,17 @@ function updateNotifyUI() {
   notifyToggle.checked = notifyOn();
   if (!("Notification" in window)) {
     pushBtn.disabled = true;
-    pushStatus.textContent = "Push wird von diesem Browser nicht unterstützt.";
+    pushStatus.textContent = t("pushUnsupported");
   } else if (Notification.permission === "granted") {
     pushBtn.disabled = true;
-    pushBtn.textContent = "Push-Nachrichten aktiv ✓";
-    pushStatus.textContent = notifyOn() ? "" : "Meldungen sind oben abgestellt.";
+    pushBtn.textContent = t("pushActive");
+    pushStatus.textContent = notifyOn() ? "" : t("notifyOff");
   } else if (Notification.permission === "denied") {
     pushBtn.disabled = true;
-    pushStatus.textContent = "Push ist im Browser blockiert. In den Browser-Einstellungen für diese Seite erlauben.";
+    pushStatus.textContent = t("pushBlocked");
   } else {
     pushBtn.disabled = false;
-    pushBtn.textContent = "Push-Nachrichten aktivieren";
+    pushBtn.textContent = t("pushEnable");
     pushStatus.textContent = "";
   }
 }
@@ -277,18 +339,19 @@ pushBtn.addEventListener("click", async () => {
   if (permission === "granted") localStorage.setItem("englisch-notify", "on");
   updateNotifyUI();
 });
+window.__updateNotifyUI = updateNotifyUI;
 updateNotifyUI();
 
 function showCompletion(item) {
   if (!notifyOn()) return;
-  const text = "Rene hat die Hausaufgabe erledigt: " + item.title;
+  const text = t("completedMsg") + item.title;
   const div = document.createElement("div");
   div.className = "notify-item";
   const span = document.createElement("span");
   span.textContent = "🎉 " + text;
   const close = document.createElement("button");
   close.textContent = "✕";
-  close.title = "Schliessen";
+  close.title = t("close");
   close.addEventListener("click", () => { markSeen(item); div.remove(); if (!notifyBanner.children.length) notifyBanner.style.display = "none"; });
   div.append(span, close);
   notifyBanner.prepend(div);
@@ -317,7 +380,8 @@ function checkCompletions(items) {
 const hwList = document.getElementById("homeworkList");
 const hwEmpty = document.getElementById("homeworkEmpty");
 
-store.subscribe("homework", items => {
+let lastHomework = [];
+function renderHomework(items) { lastHomework = items;
   checkCompletions(items);
   const sorted = [...items].sort((a, b) => {
     if (a.done !== b.done) return a.done ? 1 : -1;
@@ -328,18 +392,19 @@ store.subscribe("homework", items => {
   hwList.innerHTML = sorted.map(item => `
     <li class="${item.done ? "done" : ""}">
       <div class="item-head">
-        <input type="checkbox" data-toggle="${item.id}" ${item.done ? "checked" : ""} title="Als erledigt markieren">
+        <input type="checkbox" data-toggle="${item.id}" ${item.done ? "checked" : ""} title="${t("markDone")}">
         <div class="item-body">
           <span class="title">${esc(item.title)}</span>
-          <span class="badge ${item.done ? "done" : "open"}">${item.done ? "Erledigt" : "Offen"}</span>
+          <span class="badge ${item.done ? "done" : "open"}">${item.done ? t("done") : t("open")}</span>
           ${item.description ? `<div class="desc">${esc(item.description)}</div>` : ""}
-          ${item.dueDate ? `<div class="meta">${!item.done && item.dueDate < new Date().toISOString().slice(0,10) ? "⚠️ Überfällig seit " : "📅 Bis "}${esc(new Date(item.dueDate + "T12:00:00").toLocaleDateString("de-CH", { weekday: "long", day: "numeric", month: "long" }))}</div>` : ""}
+          ${item.dueDate ? `<div class="meta">${!item.done && item.dueDate < new Date().toISOString().slice(0,10) ? t("overdueSince") : t("dueBy")}${esc(new Date(item.dueDate + "T12:00:00").toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" }))}</div>` : ""}
           ${item.link ? `<div><a class="link" href="${esc(item.link)}" target="_blank" rel="noopener">${esc(item.link)}</a></div>` : ""}
         </div>
-        <button class="btn-del" data-delete-hw="${item.id}" title="Löschen">✕</button>
+        <button class="btn-del" data-delete-hw="${item.id}" title="${t("del")}">✕</button>
       </div>
     </li>`).join("");
-});
+}
+store.subscribe("homework", renderHomework);
 
 document.getElementById("homeworkForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -362,32 +427,34 @@ hwList.addEventListener("click", e => {
     if (toggle.checked) markSeen({ id: toggle.dataset.toggle, completedAt });
     store.update("homework", toggle.dataset.toggle, { done: toggle.checked, completedAt });
   }
-  if (del && confirm("Hausaufgabe wirklich löschen?")) store.remove("homework", del.dataset.deleteHw);
+  if (del && confirm(t("confirmDeleteHw"))) store.remove("homework", del.dataset.deleteHw);
 });
 
 /* ---------- Termine ---------- */
 const apList = document.getElementById("appointmentList");
 const apEmpty = document.getElementById("appointmentEmpty");
 
-store.subscribe("appointments", items => {
+let lastAppointments = [];
+function renderAppointments(items) { lastAppointments = items;
   const sorted = [...items].sort((a, b) => (`${a.date}T${a.time}`).localeCompare(`${b.date}T${b.time}`));
   apEmpty.style.display = sorted.length ? "none" : "block";
   apList.innerHTML = sorted.map(item => {
     const when = new Date(`${item.date}T${item.time}`);
     const dateStr = isNaN(when) ? item.date
-      : when.toLocaleDateString("de-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      : when.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     return `
     <li>
       <div class="item-head">
         <div class="item-body">
           <span class="title">${esc(item.topic)}</span>
-          <div class="meta">📅 ${esc(dateStr)} · 🕐 ${esc(item.time)} Uhr</div>
+          <div class="meta">📅 ${esc(dateStr)} · 🕐 ${esc(item.time)}${t("oclock")}</div>
         </div>
-        <button class="btn-del" data-delete-ap="${item.id}" title="Löschen">✕</button>
+        <button class="btn-del" data-delete-ap="${item.id}" title="${t("del")}">✕</button>
       </div>
     </li>`;
   }).join("");
-});
+}
+store.subscribe("appointments", renderAppointments);
 
 document.getElementById("appointmentForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -399,9 +466,12 @@ document.getElementById("appointmentForm").addEventListener("submit", e => {
   e.target.reset();
 });
 
+window.__rerender = () => { renderHomework(lastHomework); renderAppointments(lastAppointments); };
+applyLang();
+
 apList.addEventListener("click", e => {
   const del = e.target.closest("[data-delete-ap]");
-  if (del && confirm("Termin wirklich löschen?")) store.remove("appointments", del.dataset.deleteAp);
+  if (del && confirm(t("confirmDeleteAp"))) store.remove("appointments", del.dataset.deleteAp);
 });
 </script>
 <script>
