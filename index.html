@@ -59,6 +59,17 @@
   #installBar span{flex:1;font-size:.92rem}
   #installBar button{background:#fff;color:var(--accent-dark);padding:8px 14px}
   #installBar .btn-close{background:none;color:#fff;font-size:1rem;padding:4px 6px}
+  #notifyBanner{display:none;max-width:960px;margin:0 auto 16px;flex-direction:column;gap:10px}
+  .notify-item{background:#dcf5e8;border:1px solid #a9e3c3;color:#14532d;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+  .notify-item span{flex:1;font-size:.95rem}
+  .notify-item button{background:none;color:#14532d;font-size:1rem;padding:4px 6px}
+  .settings{margin-top:20px}
+  .setting-row{display:flex;align-items:center;gap:12px;padding:8px 0}
+  .setting-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none;cursor:pointer}
+  .setting-row .grow{flex:1}
+  .btn-notify{background:var(--accent);color:#fff;padding:9px 14px}
+  .btn-notify:disabled{background:#b9c4e8;cursor:default}
+  .hint{color:var(--muted);font-size:.85rem;margin-top:6px}
 </style>
 </head>
 <body>
@@ -67,6 +78,7 @@
   <button id="installBtn">Installieren</button>
   <button class="btn-close" id="installClose" title="Schliessen">✕</button>
 </div>
+<div id="notifyBanner"></div>
 <div class="wrap">
   <header>
     <h1>🇬🇧 Englisch Austausch</h1>
@@ -121,6 +133,22 @@
       <p class="empty" id="appointmentEmpty">Noch keine Termine.</p>
     </section>
   </div>
+
+  <section class="settings">
+    <h2>🔔 Meldungen</h2>
+    <div class="setting-row">
+      <input type="checkbox" id="notifyToggle">
+      <div class="grow">
+        <div class="title">Meldung bei erledigten Hausaufgaben</div>
+        <div class="desc">Zeigt eine Meldung, wenn eine Hausaufgabe als erledigt markiert wird. Kann jederzeit abgestellt werden.</div>
+      </div>
+    </div>
+    <div class="setting-row">
+      <button class="btn-notify" id="pushBtn" type="button">Push-Nachrichten aktivieren</button>
+      <div class="desc" id="pushStatus"></div>
+    </div>
+    <p class="hint">Push-Nachrichten erscheinen auf diesem Gerät, wenn die App geöffnet ist oder im Hintergrund läuft. Mit dem Schalter oben lassen sich alle Meldungen abstellen.</p>
+  </section>
 
   <footer>Änderungen werden automatisch gespeichert und in Echtzeit synchronisiert.</footer>
 </div>
@@ -193,11 +221,100 @@ if (useFirebase) {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+
+/* ---------- Meldungen bei erledigten Hausaufgaben ---------- */
+const notifyBanner = document.getElementById("notifyBanner");
+const notifyToggle = document.getElementById("notifyToggle");
+const pushBtn = document.getElementById("pushBtn");
+const pushStatus = document.getElementById("pushStatus");
+const seenKey = "englisch-seen-completions";
+const ownToggles = new Set();
+let swRegistration = null;
+
+const notifyOn = () => localStorage.getItem("englisch-notify") !== "off";
+const seenCompletions = () => new Set(JSON.parse(localStorage.getItem(seenKey) || "[]"));
+const completionKey = item => item.id + ":" + (item.completedAt || "");
+function markSeen(item) {
+  const seen = seenCompletions();
+  seen.add(completionKey(item));
+  localStorage.setItem(seenKey, JSON.stringify([...seen].slice(-100)));
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").then(reg => { swRegistration = reg; }).catch(() => {});
+}
+
+function updateNotifyUI() {
+  notifyToggle.checked = notifyOn();
+  if (!("Notification" in window)) {
+    pushBtn.disabled = true;
+    pushStatus.textContent = "Push wird von diesem Browser nicht unterstützt.";
+  } else if (Notification.permission === "granted") {
+    pushBtn.disabled = true;
+    pushBtn.textContent = "Push-Nachrichten aktiv ✓";
+    pushStatus.textContent = notifyOn() ? "" : "Meldungen sind oben abgestellt.";
+  } else if (Notification.permission === "denied") {
+    pushBtn.disabled = true;
+    pushStatus.textContent = "Push ist im Browser blockiert. In den Browser-Einstellungen für diese Seite erlauben.";
+  } else {
+    pushBtn.disabled = false;
+    pushBtn.textContent = "Push-Nachrichten aktivieren";
+    pushStatus.textContent = "";
+  }
+}
+notifyToggle.addEventListener("change", () => {
+  localStorage.setItem("englisch-notify", notifyToggle.checked ? "on" : "off");
+  if (!notifyToggle.checked) { notifyBanner.style.display = "none"; notifyBanner.innerHTML = ""; }
+  updateNotifyUI();
+});
+pushBtn.addEventListener("click", async () => {
+  if (!("Notification" in window)) return;
+  const permission = await Notification.requestPermission();
+  if (permission === "granted") localStorage.setItem("englisch-notify", "on");
+  updateNotifyUI();
+});
+updateNotifyUI();
+
+function showCompletion(item) {
+  if (!notifyOn()) return;
+  const text = "Rene hat die Hausaufgabe erledigt: " + item.title;
+  const div = document.createElement("div");
+  div.className = "notify-item";
+  const span = document.createElement("span");
+  span.textContent = "🎉 " + text;
+  const close = document.createElement("button");
+  close.textContent = "✕";
+  close.title = "Schliessen";
+  close.addEventListener("click", () => { markSeen(item); div.remove(); if (!notifyBanner.children.length) notifyBanner.style.display = "none"; });
+  div.append(span, close);
+  notifyBanner.prepend(div);
+  notifyBanner.style.display = "flex";
+  if (document.visibilityState === "hidden" && "Notification" in window && Notification.permission === "granted") {
+    const options = { body: text, tag: "homework-" + item.id };
+    if (swRegistration) swRegistration.showNotification("Englisch Austausch", options).catch(() => {});
+    else { try { new Notification("Englisch Austausch", options); } catch (e) {} }
+  }
+}
+
+let prevHomework = null;
+function checkCompletions(items) {
+  const seen = seenCompletions();
+  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  for (const item of items) {
+    if (!item.done || !item.completedAt || item.completedAt < weekAgo) continue;
+    if (seen.has(completionKey(item)) || ownToggles.has(item.id)) continue;
+    const wasDone = prevHomework ? (prevHomework.get(item.id)?.done ?? false) : false;
+    if (prevHomework === null || !wasDone) showCompletion(item);
+  }
+  prevHomework = new Map(items.map(i => [i.id, i]));
+}
+
 /* ---------- Hausaufgaben ---------- */
 const hwList = document.getElementById("homeworkList");
 const hwEmpty = document.getElementById("homeworkEmpty");
 
 store.subscribe("homework", items => {
+  checkCompletions(items);
   const sorted = [...items].sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
   hwEmpty.style.display = sorted.length ? "none" : "block";
   hwList.innerHTML = sorted.map(item => `
@@ -229,7 +346,12 @@ document.getElementById("homeworkForm").addEventListener("submit", e => {
 hwList.addEventListener("click", e => {
   const toggle = e.target.closest("[data-toggle]");
   const del = e.target.closest("[data-delete-hw]");
-  if (toggle) store.update("homework", toggle.dataset.toggle, { done: toggle.checked });
+  if (toggle) {
+    ownToggles.add(toggle.dataset.toggle);
+    const completedAt = toggle.checked ? Date.now() : null;
+    if (toggle.checked) markSeen({ id: toggle.dataset.toggle, completedAt });
+    store.update("homework", toggle.dataset.toggle, { done: toggle.checked, completedAt });
+  }
   if (del && confirm("Hausaufgabe wirklich löschen?")) store.remove("homework", del.dataset.deleteHw);
 });
 
