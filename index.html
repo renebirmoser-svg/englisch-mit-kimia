@@ -100,6 +100,10 @@
           <textarea id="hwDesc" placeholder="Was genau ist zu tun?"></textarea>
         </div>
         <div>
+          <label for="hwDue">Bis wann (optional)</label>
+          <input id="hwDue" type="date">
+        </div>
+        <div>
           <label for="hwLink">Link (optional)</label>
           <input id="hwLink" type="url" placeholder="https://…">
         </div>
@@ -315,7 +319,11 @@ const hwEmpty = document.getElementById("homeworkEmpty");
 
 store.subscribe("homework", items => {
   checkCompletions(items);
-  const sorted = [...items].sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
+  const sorted = [...items].sort((a, b) => {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    if (!a.done) return (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31");
+    return (b.completedAt || 0) - (a.completedAt || 0);
+  });
   hwEmpty.style.display = sorted.length ? "none" : "block";
   hwList.innerHTML = sorted.map(item => `
     <li class="${item.done ? "done" : ""}">
@@ -325,6 +333,7 @@ store.subscribe("homework", items => {
           <span class="title">${esc(item.title)}</span>
           <span class="badge ${item.done ? "done" : "open"}">${item.done ? "Erledigt" : "Offen"}</span>
           ${item.description ? `<div class="desc">${esc(item.description)}</div>` : ""}
+          ${item.dueDate ? `<div class="meta">${!item.done && item.dueDate < new Date().toISOString().slice(0,10) ? "⚠️ Überfällig seit " : "📅 Bis "}${esc(new Date(item.dueDate + "T12:00:00").toLocaleDateString("de-CH", { weekday: "long", day: "numeric", month: "long" }))}</div>` : ""}
           ${item.link ? `<div><a class="link" href="${esc(item.link)}" target="_blank" rel="noopener">${esc(item.link)}</a></div>` : ""}
         </div>
         <button class="btn-del" data-delete-hw="${item.id}" title="Löschen">✕</button>
@@ -338,6 +347,7 @@ document.getElementById("homeworkForm").addEventListener("submit", e => {
     title: document.getElementById("hwTitle").value.trim(),
     description: document.getElementById("hwDesc").value.trim(),
     link: document.getElementById("hwLink").value.trim(),
+    dueDate: document.getElementById("hwDue").value || null,
     done: false
   });
   e.target.reset();
