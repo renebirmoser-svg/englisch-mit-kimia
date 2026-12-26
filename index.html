@@ -4,75 +4,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Englisch Austausch – Hausaufgaben &amp; Termine</title>
-<meta name="theme-color" content="#4f6df5">
+<meta name="theme-color" content="#0a6b74">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Englisch Austausch">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Englisch Austausch","short_name":"Englisch","start_url":".","display":"standalone","background_color":"%23f4f6fb","theme_color":"%234f6df5","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%234f6df5%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27%3E%F0%9F%87%AC%F0%9F%87%A7%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f6df5'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%87%AC%F0%9F%87%A7%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Englisch Austausch","short_name":"Englisch","start_url":".","display":"standalone","background_color":"%23f4f6fb","theme_color":"%230a6b74","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230a6b74%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27%3E%F0%9F%87%AC%F0%9F%87%A7%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a6b74'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%87%AC%F0%9F%87%A7%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#f4f6fb; --card:#ffffff; --text:#1b2333; --muted:#6b7686;
-    --accent:#4f6df5; --accent-dark:#3a55d6; --green:#1f9d63; --red:#e0483e;
-    --border:#e3e8f2; --shadow:0 6px 24px rgba(27,35,51,.08); --radius:16px;
+    --bg:#e3f4f1; --card:#ffffff; --text:#17302e; --muted:#47625e;
+    --accent:#0a6b74; --accent-dark:#07525a; --accent-soft:#d9f0ec;
+    --sun:#f2b705; --sun-soft:#fff3cf; --green:#14713f; --green-soft:#dcf3e4;
+    --red:#b3261e; --border:#cfe3de; --shadow:0 10px 30px rgba(10,80,84,.14); --radius:20px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:24px 16px 48px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.5;padding:20px 14px 56px;background:linear-gradient(180deg,#bfe8df 0,#e3f4f1 220px,#fdf6e0 100%);min-height:100vh}
   .wrap{max-width:960px;margin:0 auto}
-  header{text-align:center;margin-bottom:20px}
-  header h1{font-size:1.8rem;letter-spacing:-.02em}
-  header p{color:var(--muted);margin-top:4px}
-  .status{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:#e8edff;color:var(--accent-dark)}
-  .status.local{background:#fff3d6;color:#8a6d00}
+  header{text-align:center;margin-bottom:18px;background:linear-gradient(135deg,#0a6b74,#0e8a7d 60%,#12a594);color:#fff;border-radius:24px;padding:26px 18px 20px;box-shadow:var(--shadow)}
+  header h1{font-size:1.9rem;letter-spacing:-.02em}
+  header p{color:#e6fffa;margin-top:4px}
+  .status{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:999px;font-size:.82rem;font-weight:700;background:#ffffff;color:var(--accent-dark)}
+  .status.local{background:var(--sun-soft);color:#6b4e00}
+  .lang-switch{display:flex;gap:6px;justify-content:center;margin-top:12px}
+  .lang-switch button{background:rgba(255,255,255,.22);color:#fff;padding:7px 16px;border-radius:999px;border:2px solid transparent}
+  .lang-switch button.active{background:#fff;color:var(--accent-dark)}
+  #nextLesson{display:none;background:#fff;border:3px solid var(--sun);border-radius:24px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:20px}
+  #nextLesson .nl-label{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark)}
+  #nextLesson .nl-main{font-size:1.35rem;font-weight:800;margin-top:4px}
+  #nextLesson .nl-sub{color:var(--muted);margin-top:2px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-  @media (max-width:760px){.grid{grid-template-columns:1fr}}
-  section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-  section h2{font-size:1.15rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-  form{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-  label{font-size:.82rem;font-weight:600;color:var(--muted)}
-  input,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;font-size:.95rem;background:#fbfcfe}
-  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}header h1{font-size:1.55rem}}
+  section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;color:var(--text)}
+  section h2{font-size:1.2rem;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--accent-dark)}
+  form{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+  label{font-size:.85rem;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+  input,textarea{width:100%;padding:12px;border:2px solid var(--border);border-radius:12px;font:inherit;font-size:1rem;background:#f7fcfa;color:var(--text)}
+  input[type=date],input[type=time]{font-size:1.15rem;font-weight:700;padding:14px 12px;min-height:56px}
+  input:focus,textarea:focus{outline:3px solid var(--sun);outline-offset:1px;border-color:var(--accent)}
   textarea{resize:vertical;min-height:64px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  button{cursor:pointer;border:none;border-radius:10px;font:inherit;font-weight:600}
-  .btn-add{background:var(--accent);color:#fff;padding:11px 16px;transition:background .15s}
+  .row{display:grid;grid-template-columns:1.2fr .8fr;gap:10px}
+  @media (max-width:420px){.row{grid-template-columns:1fr}}
+  button{cursor:pointer;border:none;border-radius:12px;font:inherit;font-weight:700}
+  .btn-add{background:var(--accent);color:#fff;padding:14px 16px;font-size:1.02rem;transition:background .15s}
   .btn-add:hover{background:var(--accent-dark)}
-  ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-  li{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#fbfcfe}
-  li.done{opacity:.65}
+  .time-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .time-chips button{background:var(--accent-soft);color:var(--accent-dark);padding:10px 16px;border-radius:999px;border:2px solid transparent;font-size:1rem}
+  .time-chips button.active{background:var(--accent);color:#fff;border-color:var(--accent-dark)}
+  .preview{background:var(--sun-soft);border:1px dashed #c99700;color:#5c4300;border-radius:12px;padding:10px 12px;font-weight:700;display:none}
+  .form-error{background:#fdecea;border:1px solid #f2b8b3;color:#7a1710;border-radius:12px;padding:10px 12px;font-weight:600;display:none}
+  .check-row{display:flex;align-items:center;gap:10px;font-weight:600}
+  .check-row input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+  ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  li{border:2px solid var(--border);border-radius:16px;padding:14px;background:#f7fcfa}
+  li.next{border-color:var(--sun);background:#fffaf0;box-shadow:0 6px 18px rgba(201,151,0,.18)}
+  li.done{opacity:.72;background:#f1f5f3}
   li.done .title{text-decoration:line-through}
   .item-head{display:flex;align-items:flex-start;gap:10px}
-  .item-head input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none;cursor:pointer}
+  .item-head input[type=checkbox]{width:24px;height:24px;margin-top:2px;accent-color:var(--green);flex:none;cursor:pointer}
   .item-body{flex:1;min-width:0}
-  .title{font-weight:600;word-wrap:break-word}
-  .desc{color:var(--muted);font-size:.9rem;margin-top:2px;white-space:pre-wrap;word-wrap:break-word}
-  .meta{font-size:.85rem;color:var(--muted);margin-top:2px}
-  .badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.72rem;font-weight:700;vertical-align:middle;margin-left:6px}
-  .badge.open{background:#e8edff;color:var(--accent-dark)}
-  .badge.done{background:#dcf5e8;color:var(--green)}
-  a.link{color:var(--accent);font-size:.88rem;word-break:break-all}
-  .btn-del{background:none;color:var(--red);font-size:1rem;padding:2px 6px;flex:none}
-  .empty{color:var(--muted);text-align:center;padding:18px 0;font-size:.92rem}
-  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
-  #installBar{display:none;max-width:960px;margin:0 auto 16px;background:var(--accent);color:#fff;border-radius:12px;padding:12px 16px;align-items:center;gap:12px;box-shadow:var(--shadow)}
+  .title{font-weight:800;font-size:1.05rem;word-wrap:break-word}
+  .desc{color:var(--muted);font-size:.92rem;margin-top:2px;white-space:pre-wrap;word-wrap:break-word}
+  .meta{font-size:.95rem;color:var(--muted);margin-top:3px;font-weight:600}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:800;vertical-align:middle;margin-left:6px}
+  .badge.open{background:var(--accent-soft);color:var(--accent-dark)}
+  .badge.done{background:var(--green-soft);color:var(--green)}
+  .badge.confirmed{background:var(--green-soft);color:var(--green)}
+  .badge.provisional{background:var(--sun-soft);color:#6b4e00}
+  .badge.next-badge{background:var(--sun);color:#4a3600;margin-left:0;margin-bottom:6px}
+  .ap-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .ap-actions button{padding:11px 16px;border-radius:999px;font-size:.95rem;flex:1;min-width:130px}
+  .btn-confirm{background:var(--accent);color:#fff}
+  .btn-confirm.is-confirmed{background:#fff;color:var(--accent-dark);border:2px solid var(--accent)}
+  .btn-done{background:var(--green);color:#fff}
+  .btn-done.is-done{background:#fff;color:var(--green);border:2px solid var(--green)}
+  a.link{color:var(--accent-dark);font-size:.88rem;word-break:break-all}
+  .btn-del{background:none;color:var(--red);font-size:1.05rem;padding:4px 8px;flex:none}
+  .empty{color:var(--muted);text-align:center;padding:20px 8px;font-size:.95rem;background:#f7fcfa;border:2px dashed var(--border);border-radius:16px}
+  details.done-appts{margin-top:16px}
+  details.done-appts summary{cursor:pointer;font-weight:800;color:var(--muted);padding:10px 4px;font-size:1rem}
+  details.done-appts ul{margin-top:10px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:24px}
+  #installBar{display:none;max-width:960px;margin:0 auto 16px;background:var(--accent);color:#fff;border-radius:16px;padding:12px 16px;align-items:center;gap:12px;box-shadow:var(--shadow)}
   #installBar span{flex:1;font-size:.92rem}
   #installBar button{background:#fff;color:var(--accent-dark);padding:8px 14px}
   #installBar .btn-close{background:none;color:#fff;font-size:1rem;padding:4px 6px}
   #notifyBanner{display:none;max-width:960px;margin:0 auto 16px;flex-direction:column;gap:10px}
-  .notify-item{background:#dcf5e8;border:1px solid #a9e3c3;color:#14532d;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+  .notify-item{background:var(--green-soft);border:1px solid #a9dfbc;color:#0d4d29;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
   .notify-item span{flex:1;font-size:.95rem}
-  .notify-item button{background:none;color:#14532d;font-size:1rem;padding:4px 6px}
+  .notify-item button{background:none;color:#0d4d29;font-size:1rem;padding:4px 6px}
   .settings{margin-top:20px}
   .setting-row{display:flex;align-items:center;gap:12px;padding:8px 0}
-  .setting-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none;cursor:pointer}
+  .setting-row input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent);flex:none;cursor:pointer}
   .setting-row .grow{flex:1}
-  .btn-notify{background:var(--accent);color:#fff;padding:9px 14px}
-  .btn-notify:disabled{background:#b9c4e8;cursor:default}
+  .btn-notify{background:var(--accent);color:#fff;padding:11px 16px}
+  .btn-notify:disabled{background:#9db8b4;cursor:default}
   .hint{color:var(--muted);font-size:.85rem;margin-top:6px}
-  .lang-switch{display:flex;gap:6px;justify-content:center;margin-top:12px}
-  .lang-switch button{background:#e8edff;color:var(--accent-dark);padding:6px 14px;border-radius:999px}
-  .lang-switch button.active{background:var(--accent);color:#fff}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#17302e;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;box-shadow:0 12px 32px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:92vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-color-scheme:dark){
+    body{background:linear-gradient(180deg,#083a40 0,#0c2b2e 260px,#14302c 100%)}
+    footer{color:#cfe8e2}
+    section,#nextLesson{background:#ffffff;color:var(--text)}
+  }
 </style>
 </head>
 <body>
@@ -90,6 +124,7 @@
     <div class="lang-switch"><button type="button" id="langDe">Deutsch</button><button type="button" id="langEn">English</button></div>
   </header>
 
+  <div id="nextLesson" aria-live="polite"></div>
   <div class="grid">
     <!-- ============ HAUSAUFGABEN ============ -->
     <section>
@@ -132,13 +167,28 @@
           </div>
         </div>
         <div>
+          <span class="hint" data-i18n="quickTime">Schnellwahl Uhrzeit:</span>
+          <div class="time-chips" id="timeChips">
+            <button type="button" data-time="15:00">15:00</button>
+            <button type="button" data-time="17:00">17:00</button>
+            <button type="button" data-time="18:00">18:00</button>
+          </div>
+        </div>
+        <div>
           <label for="apTopic" data-i18n="topic">Thema der Stunde</label>
           <input id="apTopic" type="text" data-i18n-ph="apTopicPh" placeholder="z. B. Past Tense üben" required>
         </div>
+        <label class="check-row"><input type="checkbox" id="apConfirmed"> <span data-i18n="alreadyConfirmed">Termin ist schon bestätigt</span></label>
+        <div class="preview" id="apPreview"></div>
+        <div class="form-error" id="apError" role="alert"></div>
         <button class="btn-add" type="submit" data-i18n="addAppointment">+ Termin hinzufügen</button>
       </form>
       <ul id="appointmentList"></ul>
       <p class="empty" id="appointmentEmpty" data-i18n="noAppointments">Noch keine Termine.</p>
+      <details class="done-appts" id="doneApptsWrap" style="display:none">
+        <summary id="doneApptsSummary">Erledigte Termine</summary>
+        <ul id="doneAppointmentList"></ul>
+      </details>
     </section>
   </div>
 
@@ -160,6 +210,7 @@
 
   <footer data-i18n="footer">Änderungen werden automatisch gespeichert und in Echtzeit synchronisiert.</footer>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
 /* ============================================================
@@ -206,7 +257,17 @@ const I18N = {
     overdueSince:"⚠️ Überfällig seit ", dueBy:"📅 Bis ", oclock:" Uhr",
     pushUnsupported:"Push wird von diesem Browser nicht unterstützt.", pushActive:"Push-Nachrichten aktiv ✓",
     notifyOff:"Meldungen sind oben abgestellt.", pushBlocked:"Push ist im Browser blockiert. In den Browser-Einstellungen für diese Seite erlauben.",
-    pushEnable:"Push-Nachrichten aktivieren", pushDisable:"Push-Nachrichten deaktivieren", pushOff:"Push ist deaktiviert. Mit dem Knopf wieder aktivieren.", completedMsg:"Rene hat die Hausaufgabe erledigt: " },
+    pushEnable:"Push-Nachrichten aktivieren", pushDisable:"Push-Nachrichten deaktivieren", pushOff:"Push ist deaktiviert. Mit dem Knopf wieder aktivieren.", completedMsg:"Rene hat die Hausaufgabe erledigt: ",
+    provisional:"◐ Provisorisch", confirmed:"✓ Bestätigt", apDone:"✓ Erledigt",
+    confirmBtn:"✓ Bestätigt", unconfirmBtn:"Bestätigung aufheben", doneBtn:"✓ Erledigt", reopenBtn:"↩ Wieder öffnen",
+    nextLesson:"Nächste Stunde", today:"Heute", tomorrow:"Morgen", inDays:"in {n} Tagen", inDay:"in 1 Tag",
+    doneAppointments:"Erledigte Termine ({n})", quickTime:"Schnellwahl Uhrzeit:", alreadyConfirmed:"Termin ist schon bestätigt",
+    previewPrefix:"Neuer Termin: ", errDateTime:"Bitte Datum und Uhrzeit wählen.", errTopic:"Bitte ein Thema eingeben.",
+    errPast:"Dieser Termin liegt in der Vergangenheit. Bitte ein späteres Datum wählen.",
+    toastConfirmed:"Termin bestätigt ✓", toastUnconfirmed:"Bestätigung aufgehoben", toastDone:"Termin erledigt ✓",
+    toastReopened:"Termin wieder geöffnet", toastAdded:"Termin hinzugefügt ✓", toastHwAdded:"Hausaufgabe hinzugefügt ✓",
+    toastDeleted:"Gelöscht", offline:"📴 Offline – Änderungen werden gesendet, sobald du wieder online bist.",
+    noUpcoming:"Keine kommenden Termine. Füge oben den nächsten Termin hinzu. 🌱" },
   en: { installText:"📲 Add this page as an app to your home screen?", install:"Install",
     subtitle:"Homework and upcoming lessons – shared by Rene and Kimia",
     homework:"📚 Homework", title:"Title", hwTitlePh:"e.g. Learn vocabulary lesson 5",
@@ -225,7 +286,17 @@ const I18N = {
     overdueSince:"⚠️ Overdue since ", dueBy:"📅 Due by ", oclock:"",
     pushUnsupported:"Push is not supported by this browser.", pushActive:"Push notifications active ✓",
     notifyOff:"Notifications are turned off above.", pushBlocked:"Push is blocked in the browser. Allow it in the browser settings for this site.",
-    pushEnable:"Turn on push notifications", pushDisable:"Turn off push notifications", pushOff:"Push is turned off. Use the button to turn it on again.", completedMsg:"Rene has completed the homework: " }
+    pushEnable:"Turn on push notifications", pushDisable:"Turn off push notifications", pushOff:"Push is turned off. Use the button to turn it on again.", completedMsg:"Rene has completed the homework: ",
+    provisional:"◐ Provisional", confirmed:"✓ Confirmed", apDone:"✓ Done",
+    confirmBtn:"✓ Confirmed", unconfirmBtn:"Remove confirmation", doneBtn:"✓ Done", reopenBtn:"↩ Reopen",
+    nextLesson:"Next lesson", today:"Today", tomorrow:"Tomorrow", inDays:"in {n} days", inDay:"in 1 day",
+    doneAppointments:"Completed lessons ({n})", quickTime:"Quick time:", alreadyConfirmed:"Lesson is already confirmed",
+    previewPrefix:"New lesson: ", errDateTime:"Please choose a date and time.", errTopic:"Please enter a topic.",
+    errPast:"This lesson is in the past. Please choose a later date.",
+    toastConfirmed:"Lesson confirmed ✓", toastUnconfirmed:"Confirmation removed", toastDone:"Lesson done ✓",
+    toastReopened:"Lesson reopened", toastAdded:"Lesson added ✓", toastHwAdded:"Homework added ✓",
+    toastDeleted:"Deleted", offline:"📴 Offline – changes will be sent once you are back online.",
+    noUpcoming:"No upcoming lessons. Add the next lesson above. 🌱" }
 };
 let lang = localStorage.getItem("englisch-lang") || "de";
 const t = key => (I18N[lang] && I18N[lang][key]) || I18N.de[key] || key;
@@ -422,6 +493,7 @@ document.getElementById("homeworkForm").addEventListener("submit", e => {
     done: false
   });
   e.target.reset();
+  showToast(t("toastHwAdded"));
 });
 
 hwList.addEventListener("click", e => {
@@ -439,46 +511,176 @@ hwList.addEventListener("click", e => {
 /* ---------- Termine ---------- */
 const apList = document.getElementById("appointmentList");
 const apEmpty = document.getElementById("appointmentEmpty");
+const doneApList = document.getElementById("doneAppointmentList");
+const doneApWrap = document.getElementById("doneApptsWrap");
+const doneApSummary = document.getElementById("doneApptsSummary");
+const nextLessonEl = document.getElementById("nextLesson");
 
-let lastAppointments = [];
-function renderAppointments(items) { lastAppointments = items;
-  const sorted = [...items].sort((a, b) => (`${a.date}T${a.time}`).localeCompare(`${b.date}T${b.time}`));
-  apEmpty.style.display = sorted.length ? "none" : "block";
-  apList.innerHTML = sorted.map(item => {
-    const when = new Date(`${item.date}T${item.time}`);
-    const dateStr = isNaN(when) ? item.date
-      : when.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-    return `
-    <li>
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+window.addEventListener("offline", () => showToast(t("offline")));
+
+const apWhen = item => new Date(`${item.date}T${item.time || "00:00"}`);
+/* Bestehende Termine ohne done-Feld: vergangene gelten als erledigt,
+   zukünftige als provisorisch (confirmed fehlt = nicht bestätigt). */
+const apIsDone = item => item.done === true || (item.done === undefined && apWhen(item) < new Date());
+const apIsConfirmed = item => item.confirmed === true;
+
+function apDateStr(item) {
+  const when = apWhen(item);
+  return isNaN(when) ? item.date
+    : when.toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+function countdownStr(item) {
+  const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const days = Math.round((startOfDay(apWhen(item)) - startOfDay(new Date())) / 86400000);
+  if (days <= 0) return t("today");
+  if (days === 1) return t("tomorrow");
+  return t("inDays").replace("{n}", days);
+}
+function apItemHtml(item, isNext) {
+  const done = apIsDone(item), confirmed = apIsConfirmed(item);
+  const chip = done ? `<span class="badge done">${t("apDone")}</span>`
+    : confirmed ? `<span class="badge confirmed">${t("confirmed")}</span>`
+    : `<span class="badge provisional">${t("provisional")}</span>`;
+  return `
+    <li class="${done ? "done" : ""} ${isNext ? "next" : ""}">
+      ${isNext ? `<span class="badge next-badge">⭐ ${t("nextLesson")} · ${esc(countdownStr(item))}</span>` : ""}
       <div class="item-head">
         <div class="item-body">
-          <span class="title">${esc(item.topic)}</span>
-          <div class="meta">📅 ${esc(dateStr)} · 🕐 ${esc(item.time)}${t("oclock")}</div>
+          <span class="title">${esc(item.topic)}</span>${chip}
+          <div class="meta">📅 ${esc(apDateStr(item))} · 🕐 ${esc(item.time)}${t("oclock")}</div>
+          <div class="ap-actions">
+            ${done ? "" : `<button type="button" class="btn-confirm ${confirmed ? "is-confirmed" : ""}" data-confirm-ap="${item.id}" aria-pressed="${confirmed}">${confirmed ? t("unconfirmBtn") : t("confirmBtn")}</button>`}
+            <button type="button" class="btn-done ${done ? "is-done" : ""}" data-done-ap="${item.id}" aria-pressed="${done}">${done ? t("reopenBtn") : t("doneBtn")}</button>
+          </div>
         </div>
         <button class="btn-del" data-delete-ap="${item.id}" title="${t("del")}">✕</button>
       </div>
     </li>`;
-  }).join("");
+}
+
+let lastAppointments = [];
+function renderAppointments(items) { lastAppointments = items;
+  const sorted = [...items].sort((a, b) => (`${a.date}T${a.time}`).localeCompare(`${b.date}T${b.time}`));
+  const upcoming = sorted.filter(i => !apIsDone(i));
+  const finished = sorted.filter(i => apIsDone(i)).reverse();
+  apEmpty.textContent = items.length ? t("noUpcoming") : t("noAppointments");
+  apEmpty.style.display = upcoming.length ? "none" : "block";
+  apList.innerHTML = upcoming.map((item, idx) => apItemHtml(item, idx === 0)).join("");
+  doneApWrap.style.display = finished.length ? "block" : "none";
+  doneApSummary.textContent = "✅ " + t("doneAppointments").replace("{n}", finished.length);
+  doneApList.innerHTML = finished.map(item => apItemHtml(item, false)).join("");
+  const next = upcoming[0];
+  if (next) {
+    nextLessonEl.style.display = "block";
+    nextLessonEl.innerHTML = `
+      <div class="nl-label">⭐ ${t("nextLesson")} · ${esc(countdownStr(next))}</div>
+      <div class="nl-main">📅 ${esc(apDateStr(next))} · 🕐 ${esc(next.time)}${t("oclock")}</div>
+      <div class="nl-sub">${esc(next.topic)} ${apIsConfirmed(next)
+        ? `<span class="badge confirmed">${t("confirmed")}</span>`
+        : `<span class="badge provisional">${t("provisional")}</span>`}</div>`;
+  } else {
+    nextLessonEl.style.display = "none";
+    nextLessonEl.innerHTML = "";
+  }
 }
 store.subscribe("appointments", renderAppointments);
 
+/* --- Termin-Formular: Vorbelegung, Schnellwahl, Vorschau, Prüfung --- */
+const apDateEl = document.getElementById("apDate");
+const apTimeEl = document.getElementById("apTime");
+const apTopicEl = document.getElementById("apTopic");
+const apPreviewEl = document.getElementById("apPreview");
+const apErrorEl = document.getElementById("apError");
+const timeChipsEl = document.getElementById("timeChips");
+
+function prefillAppointmentForm() {
+  const d = new Date();
+  d.setDate(d.getDate() + 7);
+  apDateEl.value = d.toISOString().slice(0, 10);
+  apTimeEl.value = "15:00";
+  updateApPreview();
+}
+function updateApPreview() {
+  apErrorEl.style.display = "none";
+  timeChipsEl.querySelectorAll("button").forEach(b =>
+    b.classList.toggle("active", b.dataset.time === apTimeEl.value));
+  if (apDateEl.value && apTimeEl.value) {
+    const when = new Date(`${apDateEl.value}T${apTimeEl.value}`);
+    if (!isNaN(when)) {
+      apPreviewEl.textContent = "🗓️ " + t("previewPrefix") +
+        when.toLocaleDateString(locale(), { weekday: "short", day: "numeric", month: "long", year: "numeric" }) +
+        " · 🕐 " + apTimeEl.value + t("oclock");
+      apPreviewEl.style.display = "block";
+      return;
+    }
+  }
+  apPreviewEl.style.display = "none";
+}
+timeChipsEl.addEventListener("click", e => {
+  const chip = e.target.closest("[data-time]");
+  if (!chip) return;
+  apTimeEl.value = chip.dataset.time;
+  updateApPreview();
+});
+[apDateEl, apTimeEl].forEach(el => el.addEventListener("input", updateApPreview));
+[apDateEl, apTimeEl].forEach(el => el.addEventListener("change", updateApPreview));
+prefillAppointmentForm();
+
 document.getElementById("appointmentForm").addEventListener("submit", e => {
   e.preventDefault();
+  const showError = msg => { apErrorEl.textContent = msg; apErrorEl.style.display = "block"; };
+  if (!apDateEl.value || !apTimeEl.value) return showError(t("errDateTime"));
+  if (!apTopicEl.value.trim()) return showError(t("errTopic"));
+  if (new Date(`${apDateEl.value}T${apTimeEl.value}`) < new Date()) return showError(t("errPast"));
   store.add("appointments", {
-    date: document.getElementById("apDate").value,
-    time: document.getElementById("apTime").value,
-    topic: document.getElementById("apTopic").value.trim()
+    date: apDateEl.value,
+    time: apTimeEl.value,
+    topic: apTopicEl.value.trim(),
+    confirmed: document.getElementById("apConfirmed").checked,
+    done: false
   });
   e.target.reset();
+  prefillAppointmentForm();
+  showToast(t("toastAdded"));
 });
 
-window.__rerender = () => { renderHomework(lastHomework); renderAppointments(lastAppointments); };
+function apActionHandler(e) {
+  const confirmBtn = e.target.closest("[data-confirm-ap]");
+  const doneBtn = e.target.closest("[data-done-ap]");
+  const del = e.target.closest("[data-delete-ap]");
+  const find = id => lastAppointments.find(i => i.id === id);
+  if (confirmBtn) {
+    const item = find(confirmBtn.dataset.confirmAp);
+    const next = !(item && apIsConfirmed(item));
+    store.update("appointments", confirmBtn.dataset.confirmAp, { confirmed: next });
+    showToast(next ? t("toastConfirmed") : t("toastUnconfirmed"));
+  }
+  if (doneBtn) {
+    const item = find(doneBtn.dataset.doneAp);
+    const next = !(item && apIsDone(item));
+    store.update("appointments", doneBtn.dataset.doneAp,
+      { done: next, completedAt: next ? Date.now() : null });
+    showToast(next ? t("toastDone") : t("toastReopened"));
+  }
+  if (del && confirm(t("confirmDeleteAp"))) {
+    store.remove("appointments", del.dataset.deleteAp);
+    showToast(t("toastDeleted"));
+  }
+}
+apList.addEventListener("click", apActionHandler);
+doneApList.addEventListener("click", apActionHandler);
+
+window.__rerender = () => { renderHomework(lastHomework); renderAppointments(lastAppointments); updateApPreview(); };
 applyLang();
 
-apList.addEventListener("click", e => {
-  const del = e.target.closest("[data-delete-ap]");
-  if (del && confirm(t("confirmDeleteAp"))) store.remove("appointments", del.dataset.deleteAp);
-});
 </script>
 <script>
 /* Als App installierbar (PWA): Installations-Hinweis anzeigen,
